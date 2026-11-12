@@ -125,9 +125,10 @@ views:
                 secondary_info: last_changed
                 name:
                   type: entity
+              - entity: sensor.smo_20_el_current_power_consumption
+                name: Electrical power
               - entity: sensor.smo_20_heat_capacity_eb101
-                name:
-                  type: entity
+                name: Thermal power
                 icon: ''
                 color: none
                 secondary_info: last_updated
@@ -297,55 +298,182 @@ views:
               columns: full
               rows: 6
             entities:
-              - entity: sensor.smo_20_ams_20_10_supply_line_eb101_bt12
-              - entity: sensor.smo_20_ams_20_10_return_line_eb101_bt3
-              - entity: sensor.smo_20_ams_20_10_discharge_eb101_bt14
-              - entity: sensor.smo_20_ams_20_10_suction_gas_eb101_bt17
-              - entity: sensor.smo_20_ams_20_10_hot_water_charging_bt6
-              - entity: sensor.smo_20_ams_20_10_hot_water_charging_bt6
-            title: Hot water
+              - entity: sensor.smo_20_ams_20_10_outdoor_temperature
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_outd_temperature_eb101_bt28
+                name:
+                  type: entity
+            title: Outdoor
             hours_to_show: 24
             refresh_interval: 0
             logarithmic_scale: false
+            expand_legend: false
           - type: history-graph
             grid_options:
               columns: full
+              rows: 6
             entities:
-              - entity: sensor.smo_20_ams_20_10_discharge_eb101_bt14
-              - entity: sensor.smo_20_ams_20_10_suction_gas_eb101_bt17
-              - entity: sensor.smo_20_ams_20_10_high_pressure_sensor_eb101_bp4
-              - entity: sensor.smo_20_ams_20_10_low_pressure_eb101_bp8
-              - entity: sensor.smo_20_ams_20_10_supply_line_eb101_bt12
-              - entity: sensor.smo_20_ams_20_10_return_line_eb101_bt3
-              - entity: sensor.smo_20_ams_20_10_current_compressor_frequency_eb101
-              - entity: sensor.smo_20_ams_20_10_requested_compressor_freq_eb101
-              - entity: sensor.smo_20_ams_20_10_heating_medium_pump_speed_gp1
-            title: Hot gases
-            hours_to_show: 12
+              - entity: sensor.smo_20_ams_20_10_hot_water_top_bt7
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_hot_water_charging_bt6
+                name:
+                  type: entity
+            title: Domestic Hot water (DHW)
+            hours_to_show: 24
             refresh_interval: 0
             logarithmic_scale: false
+            expand_legend: false
+          - type: history-graph
+            grid_options:
+              columns: full
+              rows: 6
+            entities:
+              - entity: sensor.smo_20_ams_20_10_hot_water_top_bt7
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_hot_water_charging_bt6
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_supply_line_eb101_bt12
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_return_line_eb101_bt3
+                name:
+                  type: entity
+            title: System water → Domestic Hot water (DHW)
+            hours_to_show: 24
+            refresh_interval: 0
+            logarithmic_scale: false
+            expand_legend: false
+          - type: history-graph
+            grid_options:
+              columns: full
+              rows: 6
+            entities:
+              - entity: sensor.smo_20_ams_20_10_high_pressure_sensor_eb101_bp4
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_low_pressure_eb101_bp8
+                name:
+                  type: entity
+            title: Refrigerant Pressure
+            hours_to_show: 24
+            refresh_interval: 0
+            logarithmic_scale: false
+            expand_legend: false
+          - type: history-graph
+            grid_options:
+              columns: full
+              rows: 7
+            entities:
+              - entity: sensor.smo_20_status_compressor_text
+                name: " "
+              - entity: sensor.smo_20_ams_20_10_requested_compressor_freq_eb101
+              - entity: sensor.smo_20_ams_20_10_current_compressor_frequency_eb101
+            title: Compressor
+            hours_to_show: 24
+            refresh_interval: 0
+            logarithmic_scale: false
+            expand_legend: false
         column_span: 2
       - type: grid
         cards:
           - type: history-graph
             grid_options:
               columns: full
+              rows: 6
             entities:
-              - entity: sensor.smo_20_ams_20_10_discharge_eb101_bt14
-              - entity: sensor.smo_20_ams_20_10_suction_gas_eb101_bt17
-              - entity: sensor.smo_20_ams_20_10_high_pressure_sensor_eb101_bp4
-              - entity: sensor.smo_20_ams_20_10_low_pressure_eb101_bp8
-              - entity: sensor.smo_20_ams_20_10_supply_line_eb101_bt12
-              - entity: sensor.smo_20_ams_20_10_return_line_eb101_bt3
-              - entity: sensor.smo_20_ams_20_10_current_compressor_frequency_eb101
-              - entity: sensor.smo_20_ams_20_10_requested_compressor_freq_eb101
-              - entity: sensor.smo_20_ams_20_10_heating_medium_pump_speed_gp1
-            title: Hot gases
-            hours_to_show: 12
+              - entity: number.smo_20_ams_20_10_current_value
+                name:
+                  type: entity
+            title: Heating > Degree Minutes
+            hours_to_show: 24
             refresh_interval: 0
             logarithmic_scale: false
-          - type: heading
-            heading: New section
+            expand_legend: false
+          - type: history-graph
+            grid_options:
+              columns: full
+              rows: 6
+            entities:
+              - entity: sensor.smo_20_ams_20_10_external_supply_line_bt25
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_external_return_line_bt71
+                name:
+                  type: entity
+            title: Heating
+            hours_to_show: 24
+            refresh_interval: 0
+            logarithmic_scale: false
+            expand_legend: false
+          - type: history-graph
+            grid_options:
+              columns: full
+              rows: 6
+            entities:
+              - entity: sensor.smo_20_ams_20_10_supply_line_eb101_bt12
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_return_line_eb101_bt3
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_discharge_eb101_bt14
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_suction_gas_eb101_bt17
+                name:
+                  type: entity
+            title: Refrigerant → System Water
+            hours_to_show: 24
+            refresh_interval: 0
+            logarithmic_scale: false
+            expand_legend: false
+          - type: history-graph
+            grid_options:
+              columns: full
+              rows: 6
+            entities:
+              - entity: sensor.smo_20_ams_20_10_heating_medium_pump_speed_gp1
+                name:
+                  type: entity
+            title: System pump
+            hours_to_show: 24
+            refresh_interval: 0
+            logarithmic_scale: false
+            expand_legend: false
+          - type: history-graph
+            grid_options:
+              columns: full
+              rows: 6
+            entities:
+              - entity: sensor.smo_20_fan_speed_step
+                name:
+                  type: entity
+            title: Fan
+            hours_to_show: 24
+            refresh_interval: 0
+            logarithmic_scale: false
+            expand_legend: false
+          - type: history-graph
+            grid_options:
+              columns: full
+              rows: 6
+            entities:
+              - entity: sensor.smo_20_el_current_power_consumption
+                name:
+                  type: entity
+              - entity: sensor.smo_20_heat_capacity_eb101
+              - entity: sensor.smo_20_el_current_consumption_components_eb101
+                name:
+                  type: entity
+            title: Power
+            hours_to_show: 24
+            refresh_interval: 0
+            logarithmic_scale: false
+            expand_legend: false
         column_span: 2
     cards: []
     show_icon_and_title: true
