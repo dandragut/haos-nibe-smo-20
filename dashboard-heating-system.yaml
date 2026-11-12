@@ -17,13 +17,12 @@ views:
           - color: state
             type: entities
             entities:
-              - entity: number.smo_20_ams_20_10_room_sensor_set_point_value_heating_climate_system_1
-                type: custom:numberbox-card
-                secondary_info: last-updated
               - entity: sensor.smo_20_ams_20_10_room_temperature_bt50
                 secondary_info: last_updated
                 name:
                   type: entity
+              - entity: number.smo_20_ams_20_10_room_sensor_set_point_value_heating_climate_system_1
+                type: custom:numberbox-card
               - entity: number.smo_20_ams_20_10_offset
                 type: custom:numberbox-card
                 icon: mdi:temperature-celsius
@@ -113,15 +112,15 @@ views:
             type: entities
             entities:
               - entity: sensor.smo_20_ams_20_10_current_compressor_frequency_eb101
-                secondary_info: last_changed
                 name:
                   type: entity
+                secondary_info: last_updated
               - entity: sensor.smo_20_fan_speed_step
                 name:
                   type: entity
                 color: state
                 icon: mdi:fan
-                secondary_info: last_changed
+                secondary_info: last_updated
               - entity: sensor.smo_20_ams_20_10_heating_medium_pump_speed_gp1
                 secondary_info: last_changed
                 name:
@@ -129,14 +128,14 @@ views:
               - entity: sensor.smo_20_heat_capacity_eb101
                 name:
                   type: entity
-                icon: mdi:heat-wave
+                icon: ''
                 color: none
-                secondary_info: last_changed
+                secondary_info: last_updated
               - entity: binary_sensor.smo_20_ams_20_10_defrosting_eb101_ep14_binary
-                color: state
-                icon: mdi:car-defrost-front
+                icon: ''
                 name:
                   type: entity
+                secondary_info: last_updated
             show_header_toggle: false
           - type: history-graph
             grid_options:
@@ -182,6 +181,8 @@ views:
             entities:
               - entity: sensor.smo_20_ams_20_10_discharge_eb101_bt14
                 name: Discharge (BT14)
+                secondary_info: last_updated
+                time_format: relative
               - entity: sensor.smo_20_ams_20_10_suction_gas_eb101_bt17
                 name:
                   type: entity
@@ -191,9 +192,11 @@ views:
               - entity: sensor.smo_20_ams_20_10_high_pressure_sensor_eb101_bp4
                 name:
                   type: entity
+                secondary_info: last_updated
               - entity: sensor.smo_20_ams_20_10_low_pressure_eb101_bp8
                 name:
                   type: entity
+                secondary_info: last_updated
             show_header_toggle: false
           - type: history-graph
             entities:
@@ -231,16 +234,22 @@ views:
           - type: entities
             entities:
               - entity: sensor.smo_20_ams_20_10_calculated_supply_climate_system_1
-                secondary_info: last-updated
                 name: Calculated supply temperature
+                secondary_info: last_updated
+              - entity: number.smo_20_ams_20_10_climate_system
+                type: custom:numberbox-card
+                name: Climate system temperature
+                border: false
           - type: entities
             entities:
               - entity: sensor.smo_20_ams_20_10_external_supply_line_bt25
                 name:
                   type: entity
+                secondary_info: last_updated
               - entity: sensor.smo_20_ams_20_10_external_return_line_bt71
                 name:
                   type: entity
+                secondary_info: last_updated
               - entity: sensor.flow_delta_temp_bt25_minus_bt71
                 secondary_info: last_updated
                 name:
