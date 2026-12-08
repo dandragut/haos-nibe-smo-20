@@ -106,11 +106,29 @@ views:
               - entity: update.smo_20_ams_20_10_firmware
                 name: " "
             columns: 3
+          - show_name: true
+            show_icon: true
+            show_state: true
+            color: state
+            type: glance
+            entities:
+              - entity: sensor.smo_20_1_years_consumption
+                name: Electricity
+              - entity: sensor.smo_20_1_years_production
+                name: Thermal
+              - entity: sensor.smo_20_1_years_scop
+                name: SCOP
+            columns: 3
       - type: grid
         cards:
           - color: state
             type: entities
             entities:
+              - entity: sensor.smo_20_priority_text
+                name:
+                  type: entity
+                secondary_info: last_changed
+                color: none
               - entity: sensor.smo_20_ams_20_10_current_compressor_frequency_eb101
                 name:
                   type: entity
@@ -125,18 +143,19 @@ views:
                 secondary_info: last_changed
                 name:
                   type: entity
+              - type: divider
               - entity: sensor.smo_20_el_current_power_consumption
                 name: Electrical power
               - entity: sensor.smo_20_heat_capacity_eb101
                 name: Thermal power
                 icon: ''
                 color: none
-                secondary_info: last_updated
-              - entity: binary_sensor.smo_20_ams_20_10_defrosting_eb101_ep14_binary
-                icon: ''
+                time_format:
+                  type: relative
+                  style: short
+              - entity: sensor.smo_20_instant_cop
                 name:
                   type: entity
-                secondary_info: last_updated
             show_header_toggle: false
           - type: history-graph
             grid_options:
@@ -158,7 +177,6 @@ views:
             refresh_interval: 0
             logarithmic_scale: false
             min_y_axis: 0
-            max_y_axis: 100
       - type: grid
         cards:
           - type: entities
@@ -277,14 +295,44 @@ views:
               - entity: sensor.smo_20_heat_capacity_eb101
                 name:
                   type: entity
+              - entity: sensor.smo_20_el_current_power_consumption
+                name:
+                  type: entity
             hours_to_show: 12
             refresh_interval: 0
             logarithmic_scale: false
             fit_y_data: true
+          - type: markdown
+            content: >-
+              Nibe air-to-water split`AMS 20-10` + `HBS 20-10` + `SMO 20`
+
+
+              **Settings**
+
+
+              ```
+
+              4.9.3 Degree Minute Settings
+                * start compressor           : -60 DM
+                * start diff additional heat : 400 DM
+              ```
+
+              ```
+
+              5.1.1. Hot water settings
+                * Economy : 30-32 °C
+                * Normal  : 32-36 °C
+                * Lux     : 35-40 °C
+              ```
+
+
+              Cordivari <a
+              href="https://www.cordivari.it/en/prodotto/bolly-1-hy-xl/">Bolly 1
+              HY XL 250</a>
     header:
-      layout: responsive
-      badges_position: bottom
-      badges_wrap: wrap
+      layout: start
+      badges_position: top
+      badges_wrap: scroll
     show_icon_and_title: true
     max_columns: 4
   - type: sections
@@ -304,7 +352,13 @@ views:
               - entity: sensor.smo_20_ams_20_10_outd_temperature_eb101_bt28
                 name:
                   type: entity
-            title: Outdoor
+              - entity: sensor.smo_20_ams_20_10_calculated_supply_climate_system_1
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_room_temperature_bt50
+                name:
+                  type: entity
+            title: Indoor / Outdoor
             hours_to_show: 24
             refresh_interval: 0
             logarithmic_scale: false
@@ -366,13 +420,18 @@ views:
           - type: history-graph
             grid_options:
               columns: full
-              rows: 7
+              rows: auto
             entities:
-              - entity: sensor.smo_20_status_compressor_text
-                name: " "
+              - entity: sensor.smo_20_priority_text
+                name:
+                  type: entity
+              - entity: binary_sensor.smo_20_ams_20_10_defrosting_eb101_ep14_binary
+                name: Defrosting
+              - entity: sensor.smo_20_ams_20_10_defrosting_eb101_ep14
+              - entity: sensor.smo_20_ams_20_10_status_compressor_eb101
               - entity: sensor.smo_20_ams_20_10_requested_compressor_freq_eb101
               - entity: sensor.smo_20_ams_20_10_current_compressor_frequency_eb101
-            title: Compressor
+            title: External unit (compressor)
             hours_to_show: 24
             refresh_interval: 0
             logarithmic_scale: false
@@ -402,6 +461,12 @@ views:
                 name:
                   type: entity
               - entity: sensor.smo_20_ams_20_10_external_return_line_bt71
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_calculated_supply_climate_system_1
+                name:
+                  type: entity
+              - entity: sensor.smo_20_ams_20_10_room_temperature_bt50
                 name:
                   type: entity
             title: Heating
@@ -460,20 +525,32 @@ views:
           - type: history-graph
             grid_options:
               columns: full
-              rows: 6
             entities:
-              - entity: sensor.smo_20_el_current_power_consumption
-                name:
-                  type: entity
               - entity: sensor.smo_20_heat_capacity_eb101
+                name: Thermal power
+              - entity: sensor.smo_20_el_current_power_consumption
+                name: Total power consumption
               - entity: sensor.smo_20_el_current_consumption_components_eb101
-                name:
-                  type: entity
+                name: Components power consumption
             title: Power
             hours_to_show: 24
             refresh_interval: 0
             logarithmic_scale: false
             expand_legend: false
+          - type: history-graph
+            grid_options:
+              columns: full
+            entities:
+              - entity: sensor.smo_20_instant_cop
+                name:
+                  type: entity
+            title: Coefficient of Performance
+            hours_to_show: 24
+            refresh_interval: 0
+            logarithmic_scale: false
+            expand_legend: false
+            min_y_axis: 0
+            max_y_axis: 5
         column_span: 2
     cards: []
     show_icon_and_title: true
